@@ -17,6 +17,7 @@ transporter.verify((error, success) => {
     console.log("Error connecting to email server");
   }
 });
+
 export const sendEmail = async (to, subject, text, html) => {
   try {
     const info = await transporter.sendMail({

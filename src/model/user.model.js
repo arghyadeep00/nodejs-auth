@@ -15,10 +15,10 @@ const userSchema = new mongoose.Schema({
     type: String,
     required: [true, "Username is required"],
   },
-  verified:{
-    type:Boolean,
-    default:false
-  }
+  verified: {
+    type: Boolean,
+    default: false,
+  },
 });
 
 const userModel = mongoose.model("users", userSchema);
