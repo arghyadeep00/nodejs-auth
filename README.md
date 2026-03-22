@@ -190,8 +190,8 @@ Logout user from all active sessions/devices.
 
 ```json
 {
-    success: true,
-    message: "Logged out from all devices successfully",
+    "success": true,
+    "message": "Logged out from all devices successfully",
 }
 ```
 
@@ -222,8 +222,8 @@ Verify user email using verification code.
 
 ```json
 {
-  success: true,
-  message: "OTP verified",
+  "success": true,
+  "message": "OTP verified",
 }
 ```
 
