@@ -46,7 +46,7 @@ export const register = async (req, res) => {
 
     return res.status(201).json({
       success: true,
-      message: "User register successfylly",
+      message: "User register successfully",
       user: {
         username: user.username,
         email: user.email,
@@ -67,12 +67,12 @@ export const login = async (req, res) => {
         message: "Invalid email or password",
       });
     }
-    // if (!user.verified) {
-    //   return res.status(401).json({
-    //     success: false,
-    //     message: "Email not verified",
-    //   });
-    // }
+    if (!user.verified) {
+      return res.status(401).json({
+        success: false,
+        message: "Email not verified",
+      });
+    }
     const comparePassword = await bcrypt.compare(password, user.password);
     if (!comparePassword) {
       return res.status(401).json({
@@ -123,7 +123,7 @@ export const login = async (req, res) => {
     });
 
     return res.status(200).json({
-      message: "Logged in successfylly",
+      message: "Logged in successfully",
       user: {
         username: user.username,
         email: user.email,
@@ -251,7 +251,7 @@ export const logout = async (req, res) => {
 
     return res.status(200).json({
       success: true,
-      message: "Logout successful",
+      message: "Logout successfully",
     });
   } catch (error) {}
 };
@@ -279,7 +279,7 @@ export const logoutAll = async (req, res) => {
     res.clearCookie("refreshToken");
     res.status(200).json({
       success: true,
-      message: "Logged out from all devices successfylly",
+      message: "Logged out from all devices successfully",
     });
   } catch (error) {}
 };
@@ -308,10 +308,6 @@ export const verifyEmail = async (req, res) => {
     return res.status(200).json({
       success: true,
       message: "OTP verified",
-      user: {
-        username: updateUser.username,
-        email: updateUser.email,
-      },
     });
   } catch (error) {}
 };
